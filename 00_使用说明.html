@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WatchESKF 1.1 · 使用说明</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5f7;color:#20374a;font:16px/1.82 system-ui,"Microsoft YaHei",sans-serif}header{background:#123348;color:white;padding:30px max(5vw,calc(50vw - 580px))}header b{color:#89e4d5;letter-spacing:2px}h1{margin:5px 0 14px}header a{color:white;margin-right:22px}main{max-width:1220px;margin:22px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:0 16px}aside{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto}aside a{display:block;padding:7px 6px;font-size:14px;text-decoration:none}a{color:#006d72;text-underline-offset:4px}article{background:white;padding:12px 32px 36px;overflow-wrap:anywhere;border-radius:10px;min-width:0}h2{font-size:22px;margin:28px 0 12px;border-bottom:2px solid #c4e5e1;color:#075962}h3{font-size:18px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 12px;text-align:left;border-bottom:1px solid #dbe6eb}th{background:#204459;color:white}tr:nth-child(even){background:#f4f8fa}code{font:14px/1.6 Consolas,monospace;background:#eaf2f4;padding:2px}pre{background:#153349;color:white;padding:14px;overflow:auto;border-radius:6px}pre code{background:none}li{margin:6px 0}@media(max-width:850px),print{main{display:block;padding:0;margin:0}aside{position:static;max-height:none;padding:10px}article{padding:6px 14px}td,th{padding:5px}pre{white-space:pre-wrap}}@media print{aside,header a{display:none}tr,pre{break-inside:avoid}}</style><header id="top"><b>WatchESKF 1.1</b><h1>使用说明</h1><a href="00_使用说明.html">使用说明</a><a href="01_接口文档.html">接口文档</a><a href="05【算法说明】WatchESKF1.1.docx">算法说明 Word</a></header><main><aside><a href="#part-512a584c">先选运行方式</a><a href="#part-8e37f64f">手表端 · 构建与安装</a><a href="#part-19fcdd73">手表端 · 采集与个人标定</a><a href="#part-a3559123">手表端 · 检查、导出与回放</a><a href="#part-b770feab">桌面端 · 快速运行</a><a href="#part-d691fcc3">桌面端 · 接入自己的数据</a><a href="#part-45a6d115">常见问题</a><a href="#part-56901d6d">组件与许可</a><a href="#top">返回顶部 ↑</a></aside><article><h2 id="part-512a584c">先选运行方式</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WatchESKF 1.1 · 使用说明</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5f7;color:#20374a;font:16px/1.82 system-ui,"Microsoft YaHei",sans-serif}header{background:#123348;color:white;padding:30px max(5vw,calc(50vw - 580px))}header b{color:#89e4d5;letter-spacing:2px}h1{margin:5px 0 14px}header a{color:white;margin-right:22px}main{max-width:1220px;margin:22px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:0 16px}aside{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto}aside a{display:block;padding:7px 6px;font-size:14px;text-decoration:none}a{color:#006d72;text-underline-offset:4px}article{background:white;padding:12px 32px 36px;overflow-wrap:anywhere;border-radius:10px;min-width:0}h2{font-size:22px;margin:28px 0 12px;border-bottom:2px solid #c4e5e1;color:#075962}h3{font-size:18px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 12px;text-align:left;border-bottom:1px solid #dbe6eb}th{background:#204459;color:white}tr:nth-child(even){background:#f4f8fa}code{font:14px/1.6 Consolas,monospace;background:#eaf2f4;padding:2px}pre{background:#153349;color:white;padding:14px;overflow:auto;border-radius:6px}pre code{background:none}li{margin:6px 0}@media(max-width:850px),print{main{display:block;padding:0;margin:0}aside{position:static;max-height:none;padding:10px}article{padding:6px 14px}td,th{padding:5px}pre{white-space:pre-wrap}}@media print{aside,header a{display:none}tr,pre{break-inside:avoid}}</style><header id="top"><b>WatchESKF 1.1</b><h1>使用说明</h1><a href="00_使用说明.html">使用说明</a><a href="01_接口文档.html">接口文档</a><a href="04【算法说明】WatchESKF1.1.docx">算法说明 Word</a></header><main><aside><a href="#part-512a584c">先选运行方式</a><a href="#part-8e37f64f">手表端 · 构建与安装</a><a href="#part-19fcdd73">手表端 · 采集与个人标定</a><a href="#part-a3559123">手表端 · 检查、导出与回放</a><a href="#part-b770feab">桌面端 · 快速运行</a><a href="#part-d691fcc3">桌面端 · 接入自己的数据</a><a href="#part-45a6d115">常见问题</a><a href="#part-56901d6d">组件与许可</a><a href="#top">返回顶部 ↑</a></aside><article><h2 id="part-512a584c">先选运行方式</h2>
 <table>
 <thead>
 <tr>
@@ -17,7 +17,7 @@
 </tr>
 <tr>
 <td>算法模型与公式</td>
-<td><a href="05【算法说明】WatchESKF1.1.docx">算法说明 Word</a></td>
+<td><a href="04【算法说明】WatchESKF1.1.docx">算法说明 Word</a></td>
 </tr>
 <tr>
 <td>在 Android 手表上运行</td>
@@ -25,7 +25,7 @@
 </tr>
 <tr>
 <td>在 Windows 上运行滤波算法</td>
-<td><a href="04【滤波算法部分】WatchESKF1.1/README.md">桌面工程</a></td>
+<td><a href="02【滤波算法部分】WatchESKF1.1/README.md">桌面工程</a></td>
 </tr>
 </tbody>
 </table>
@@ -61,7 +61,7 @@ adb install -r watchlogger/build/outputs/apk/debug/watchlogger-debug.apk
 <p>tests/Track.java 是独立设备基准入口，与 Replay.java 中的模拟 Track 同名，不能一次编译全部测试 Java 文件。tests/Replay.java 的历史数据评估依赖未随包提供的原始采集及手机匹配文件。tests/SyncTest.java 适用于原始时间同步实验记录。配套样例用于验证接口，不能据此评价精度。</p>
 <h2 id="part-b770feab">桌面端 · 快速运行</h2>
 <p>进入下列目录，桌面端所有命令均在此处执行。</p>
-<pre><code class="language-text">04【滤波算法部分】WatchESKF1.1
+<pre><code class="language-text">02【滤波算法部分】WatchESKF1.1
 </code></pre>
 <p>在 <strong>Windows x64</strong> 上解压整个包，进入含有 <code>realtime.py</code> 的目录，在 PowerShell 中执行以下命令。需已安装 Python 3.10 或更新版本。包内已有 C++ 引擎，运行示例无需编译、手机数据或其他版本的工程。</p>
 <pre><code class="language-powershell">python -m venv .venv
@@ -76,7 +76,7 @@ Get-Content output/demo.csv -TotalCount 4
 </code></pre>
 <h2 id="part-d691fcc3">桌面端 · 接入自己的数据</h2>
 <h3 id="part-65d8063a">方式一　回放记录目录</h3>
-<p>将同一次连续采集的文件放入一个目录，严格使用下列文件名。可以按 <a href="04【滤波算法部分】WatchESKF1.1/examples/walk/watch_imu.csv">示例 IMU</a> 和 <a href="04【滤波算法部分】WatchESKF1.1/examples/walk/watch_fix.csv">示例定位</a> 的表头整理数据。CSV 使用 UTF-8 编码，按时间升序排列。</p>
+<p>将同一次连续采集的文件放入一个目录，严格使用下列文件名。可以按 <a href="02【滤波算法部分】WatchESKF1.1/examples/walk/watch_imu.csv">示例 IMU</a> 和 <a href="02【滤波算法部分】WatchESKF1.1/examples/walk/watch_fix.csv">示例定位</a> 的表头整理数据。CSV 使用 UTF-8 编码，按时间升序排列。</p>
 <table>
 <thead>
 <tr>
@@ -114,7 +114,7 @@ Get-Content output/demo.csv -TotalCount 4
 <ul>
 <li><strong>时钟</strong>　<code>elapsedRealtimeNanos</code> 和 <code>elapsed_ns</code> 使用同一台手表的开机单调时钟，单位均为纳秒。<code>unix_ms</code> 使用 Unix 时间戳，单位为毫秒。不要把两类时间戳互换。</li>
 <li><strong>传感器</strong>　每类只接入一个数据源。未校准传感器名称含 <code>uncal</code> 时，程序会扣除 <code>biasX,biasY,biasZ</code>。静止时加速度模长应接近 9.81 m/s²。</li>
-<li><strong>卫星速度</strong>　手表定位速度与多普勒速度共用一个观测通道。缺测可留空或填 <code>-1</code>，零值表示真实零速。只有原始观测而没有 GPS 位置时不能初始化。原始观测格式见 <a href="04【滤波算法部分】WatchESKF1.1/model/live_inputs.py">live_inputs.py</a> 的 <code>raw</code> 函数。</li>
+<li><strong>卫星速度</strong>　手表定位速度与多普勒速度共用一个观测通道。缺测可留空或填 <code>-1</code>，零值表示真实零速。只有原始观测而没有 GPS 位置时不能初始化。原始观测格式见 <a href="02【滤波算法部分】WatchESKF1.1/model/live_inputs.py">live_inputs.py</a> 的 <code>raw</code> 函数。</li>
 </ul>
 <h3 id="part-70f3513d">方式二　实时逐行输入</h3>
 <p>以 <code>-</code> 作为数据源。每行输入一个 JSON 对象，程序逐帧向标准输出写入 JSON，诊断信息写入标准错误。以下命令用合成事件流模拟实时接入。</p>
@@ -154,5 +154,5 @@ Get-Content output/demo.csv -TotalCount 4
 </tbody>
 </table>
 <h2 id="part-56901d6d">组件与许可</h2>
-<p><a href="03【手表程序源码】WatchESKF1.1/LICENSE">手表许可</a> · <a href="03【手表程序源码】WatchESKF1.1/watchlogger/src/main/jni/LICENSE">原生组件许可</a> · <a href="04【滤波算法部分】WatchESKF1.1/baseline/LICENSE">桌面滤波引擎许可</a></p>
+<p><a href="03【手表程序源码】WatchESKF1.1/LICENSE">手表许可</a> · <a href="03【手表程序源码】WatchESKF1.1/watchlogger/src/main/jni/LICENSE">原生组件许可</a> · <a href="02【滤波算法部分】WatchESKF1.1/baseline/LICENSE">桌面滤波引擎许可</a></p>
 <p>请保留各组件的来源、版权声明和许可证。示例为合成数据。分享真实日志前请移除轨迹、精确时间、设备标识和个人参数。</p></article></main><footer style="padding:16px;text-align:center;color:#587080;font-size:13px">项目开发　张惠泽 · 清华大学车辆与运载学院</footer></html>

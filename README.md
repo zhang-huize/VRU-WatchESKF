@@ -6,14 +6,14 @@ Pedestrian tracking for vulnerable road users (VRUs) using a smartwatch. A 21-st
 
 手腕随步态周期摆动，即使行人匀速前进，手表测得的速度也会起伏。WatchESKF 从惯性信号中分离摆臂与转向运动，用历史定位估计个体步长，再融合卫星观测，连续输出行人轨迹。在线运行只需手表数据。
 
-[手表端算法](./03【手表程序源码】WatchESKF1.1/docs/algorithm.md) · [接口与数据字典](./03【手表程序源码】WatchESKF1.1/docs/interfaces.md) · [桌面端模型与公式](./04【滤波算法部分】WatchESKF1.1/README.md) · [完整推导（Word）](./05【算法说明】WatchESKF1.1.docx)
+[手表端算法](./03【手表程序源码】WatchESKF1.1/docs/algorithm.md) · [接口与数据字典](./03【手表程序源码】WatchESKF1.1/docs/interfaces.md) · [桌面端模型与公式](./02【滤波算法部分】WatchESKF1.1/README.md) · [完整推导（Word）](./04【算法说明】WatchESKF1.1.docx)
 
 ## 选择运行方式
 
 | 目标 | 工程 | 入口 |
 |---|---|---|
 | 在 Android 手表上采集、定位、导出日志 | [手表程序源码](./03【手表程序源码】WatchESKF1.1/) | [构建与回放](./03【手表程序源码】WatchESKF1.1/README.md) · [个人标定](./03【手表程序源码】WatchESKF1.1/PERSONAL.md) |
-| 在 Windows x64 上回放数据或接收实时事件 | [滤波算法](./04【滤波算法部分】WatchESKF1.1/) | [运行说明](./04【滤波算法部分】WatchESKF1.1/README.md) · [输入示例](./04【滤波算法部分】WatchESKF1.1/examples/walk/) |
+| 在 Windows x64 上回放数据或接收实时事件 | [滤波算法](./02【滤波算法部分】WatchESKF1.1/) | [运行说明](./02【滤波算法部分】WatchESKF1.1/README.md) · [输入示例](./02【滤波算法部分】WatchESKF1.1/examples/walk/) |
 
 两端可以独立运行。手表端按左右手分别保存个人参数，桌面端仅在当前会话中保存标定结果。**手表导出的日志应使用手表工程中的 `replay_log.ps1` 回放**，其字段与桌面端的原始输入不同。
 
@@ -26,7 +26,7 @@ Pedestrian tracking for vulnerable road users (VRUs) using a smartwatch. A 21-st
 准备 Windows x64 和 Python 3.10 或更高版本。以下 PowerShell 命令从仓库根目录执行。工程包含预编译的 Windows 引擎及对应 C++ 源码。
 
 ```powershell
-Set-Location -LiteralPath ".\04【滤波算法部分】WatchESKF1.1"
+Set-Location -LiteralPath ".\02【滤波算法部分】WatchESKF1.1"
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe realtime.py examples/walk --out output/demo.csv
@@ -53,7 +53,7 @@ python docs/check_example.py
 3. **起停恢复**　结合手腕活动与近期卫星测速判定静止。起步时复用可靠的历史姿态，估计候选速度与位移。
 4. **统一滤波**　沿航向变化传播水平轨迹，直行时约束侧向速度，转弯时放宽约束以保留弯道形状。
 
-![摆臂平面截面与人体前向俯视图](./04【滤波算法部分】WatchESKF1.1/docs/assets/arm.png)
+![摆臂平面截面与人体前向俯视图](./02【滤波算法部分】WatchESKF1.1/docs/assets/arm.png)
 
 左图展示摆臂平面法向量与竖直方向，右图中的 β 表示摆臂平面水平交线与人体前向之间的夹角。
 
@@ -70,7 +70,7 @@ python docs/check_example.py
 
 ## 代码来源与许可
 
-工程包含基于武汉大学 i2Nav 团队 KF-GINS 修改的代码。各组件保留原作者与许可声明，请分别查阅[手表工程许可](./03【手表程序源码】WatchESKF1.1/LICENSE)、[手表原生组件许可](./03【手表程序源码】WatchESKF1.1/watchlogger/src/main/jni/LICENSE)和[桌面滤波组件许可](./04【滤波算法部分】WatchESKF1.1/baseline/LICENSE)。分享实测日志前请移除真实轨迹、时间、设备标识和个人标定信息。
+工程包含基于武汉大学 i2Nav 团队 KF-GINS 修改的代码。各组件保留原作者与许可声明，请分别查阅[手表工程许可](./03【手表程序源码】WatchESKF1.1/LICENSE)、[手表原生组件许可](./03【手表程序源码】WatchESKF1.1/watchlogger/src/main/jni/LICENSE)和[桌面滤波组件许可](./02【滤波算法部分】WatchESKF1.1/baseline/LICENSE)。分享实测日志前请移除真实轨迹、时间、设备标识和个人标定信息。
 
 ---
 
