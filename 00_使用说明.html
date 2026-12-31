@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WatchESKF 1.1 · 使用说明</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5f7;color:#20374a;font:16px/1.82 system-ui,"Microsoft YaHei",sans-serif}header{background:#123348;color:white;padding:30px max(5vw,calc(50vw - 580px))}header b{color:#89e4d5;letter-spacing:2px}h1{margin:5px 0 14px}header a{color:white;margin-right:22px}main{max-width:1220px;margin:22px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:0 16px}aside{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto}aside a{display:block;padding:7px 6px;font-size:14px;text-decoration:none}a{color:#006d72;text-underline-offset:4px}article{background:white;padding:12px 32px 36px;overflow-wrap:anywhere;border-radius:10px;min-width:0}h2{font-size:22px;margin:28px 0 12px;border-bottom:2px solid #c4e5e1;color:#075962}h3{font-size:18px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 12px;text-align:left;border-bottom:1px solid #dbe6eb}th{background:#204459;color:white}tr:nth-child(even){background:#f4f8fa}code{font:14px/1.6 Consolas,monospace;background:#eaf2f4;padding:2px}pre{background:#153349;color:white;padding:14px;overflow:auto;border-radius:6px}pre code{background:none}li{margin:6px 0}@media(max-width:850px),print{main{display:block;padding:0;margin:0}aside{position:static;max-height:none;padding:10px}article{padding:6px 14px}td,th{padding:5px}pre{white-space:pre-wrap}}@media print{aside,header a{display:none}tr,pre{break-inside:avoid}}</style><header id="top"><b>WatchESKF 1.1</b><h1>使用说明</h1><a href="00_使用说明.html">使用说明</a><a href="01_接口文档.html">接口文档</a><a href="WatchESKF1.1-算法说明.docx">算法说明 Word</a></header><main><aside><a href="#part-512a584c">先选运行方式</a><a href="#part-8e37f64f">手表端 · 构建与安装</a><a href="#part-19fcdd73">手表端 · 采集与个人标定</a><a href="#part-a3559123">手表端 · 检查、导出与回放</a><a href="#part-b770feab">桌面端 · 快速运行</a><a href="#part-d691fcc3">桌面端 · 接入自己的数据</a><a href="#part-45a6d115">常见问题</a><a href="#part-56901d6d">组件与许可</a><a href="#top">返回顶部 ↑</a></aside><article><h2 id="part-512a584c">先选运行方式</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构建、采集、导出、回放</td>
+<td><a href="00_使用说明.html">使用说明</a></td>
+</tr>
+<tr>
+<td>导航结果、JNI、日志字段及桌面输入输出</td>
+<td><a href="01_接口文档.html">接口文档</a></td>
+</tr>
+<tr>
+<td>算法模型与公式</td>
+<td><a href="WatchESKF1.1-算法说明.docx">算法说明 Word</a></td>
+</tr>
+<tr>
+<td>在 Android 手表上运行</td>
+<td><a href="01【手表程序源码】WatchESKF1.1/README.md">手表工程</a></td>
+</tr>
+<tr>
+<td>在 Windows 上运行滤波算法</td>
+<td><a href="02【滤波算法部分】WatchESKF1.1/README.md">桌面工程</a></td>
+</tr>
+</tbody>
+</table>
+<p>两个工程独立运行。手表端支持按左右手保存个人参数，桌面端仅保留本次运行的标定结果。手表端导出的日志请用手表工程中的 replay_log.ps1 回放，不能直接作为桌面算法的输入目录。</p>
+<h2 id="part-8e37f64f">手表端 · 构建与安装</h2>
+<p>用 Android Studio 打开下列目录。手表端命令均在包含 gradlew.bat 的工程根目录执行。</p>
+<pre><code class="language-text">01【手表程序源码】WatchESKF1.1
+</code></pre>
+<p>准备 JDK 17、Android SDK Platform 34、Build Tools 34.0.0 和 NDK 26.1.10909125。设置 JAVA_HOME 和 ANDROID_HOME，或在 Android Studio 中配置本地 SDK。首次构建需要下载 Gradle 8.2 和 Android Gradle Plugin 8.2.2 等依赖。Windows 建议使用较短的英文解压路径。</p>
+<ul>
+<li>Windows 运行 <code>.\gradlew.bat :watchlogger:assembleDebug</code>。</li>
+<li>macOS / Linux 运行 <code>sh gradlew :watchlogger:assembleDebug</code>。</li>
+<li>输出为 <code>watchlogger/build/outputs/apk/debug/watchlogger-debug.apk</code>，支持 Android API 30 及以上 ARMv7 / ARM64 手表。应用 ID 为 com.mobilewizards.watcheskf，使用本机调试签名。更换应用 ID 后会独立安装，旧版日志请先从原应用导出，个人参数需重新标定。若与已安装版本签名不同，先备份记录，避免卸载造成数据丢失。</li>
+</ul>
+<p>若 Gradle 提示路径包含非 ASCII 字符，请将手表工程复制到短英文路径，例如 D:/WatchESKF/watch。连接启用调试的手表，在 Android Studio 选择 watchlogger 模块和目标设备运行，或在仅连接一台目标手表时执行以下命令。</p>
+<pre><code class="language-powershell">adb devices -l
+adb install -r watchlogger/build/outputs/apk/debug/watchlogger-debug.apk
+</code></pre>
+<h2 id="part-19fcdd73">手表端 · 采集与个人标定</h2>
+<ol>
+<li>在手表上开启系统定位，授予应用精确定位权限。确认佩戴手，换人时清除对应手别的个人档案。</li>
+<li>开始记录，等待有效定位和两路惯性数据。应用默认不会向网络发送结果，需要上报时请实现 <a href="01_接口文档.html">接口文档</a> 中的 Track.upload 回调。</li>
+<li>结束时主动停止记录，等待保存完成再导出。退出界面不会停止前台采集。</li>
+</ol>
+<p>停止采集后，点「左手 · 个人标定」查看学习进度、切换佩戴手或清除当前手参数。初始选择左手。换人时应清除将要使用的手别档案。左右手各一个档案，离线保存在应用私有目录中。正常停止并写完日志后仅在参数改变时提交。退出界面不等于停止采集。清除档案不删除既有测试日志，旧日志含当时使用的参数。</p>
+<p><a href="01【手表程序源码】WatchESKF1.1/docs/index.html">打开手表离线技术手册</a> · <a href="01【手表程序源码】WatchESKF1.1/docs/example/">查看合成日志</a></p>
+<h2 id="part-a3559123">手表端 · 检查、导出与回放</h2>
+<ol>
+<li>在工程根目录执行 <code>python docs/check_example.py</code>，只需 Python 3 标准库。示例目录为 docs/example。</li>
+<li>Windows x64 另安装 MinGW-w64 g++ 并加入 PATH，配置 64 位 JDK 17 的 JAVA_HOME。PowerShell 运行 <code>.\replay_log.ps1</code>，自动编译 Windows JNI 库和 Java 回放程序并运行合成样例。期望 frames=21，跨平台可能有微小浮点差。自有日志用 <code>.\replay_log.ps1 -Session &lt;目录&gt;</code>。</li>
+<li>从自己的调试版手表导出前先停止记录，运行 <code>adb devices -l</code> 和 <code>python export_logs.py --serial "&lt;设备标识&gt;"</code>。默认写入 outdoor 下。真实数据含位置和个人标定参数，请单独保护。</li>
+</ol>
+<p>tests/Track.java 是独立设备基准入口，与 Replay.java 中的模拟 Track 同名，不能一次编译全部测试 Java 文件。tests/Replay.java 的历史数据评估依赖未随包提供的原始采集及手机匹配文件。tests/SyncTest.java 适用于原始时间同步实验记录。配套样例用于验证接口，不能据此评价精度。</p>
+<h2 id="part-b770feab">桌面端 · 快速运行</h2>
+<p>进入下列目录，桌面端所有命令均在此处执行。</p>
+<pre><code class="language-text">02【滤波算法部分】WatchESKF1.1
+</code></pre>
+<p>在 <strong>Windows x64</strong> 上解压整个包，进入含有 <code>realtime.py</code> 的目录，在 PowerShell 中执行以下命令。需已安装 Python 3.10 或更新版本。包内已有 C++ 引擎，运行示例无需编译、手机数据或其他版本的工程。</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe realtime.py examples/walk --out output/demo.csv
+Get-Content output/demo.csv -TotalCount 4
+</code></pre>
+<p>示例是 60 秒的合成数据，包含静止、行走和停车。正常运行时终端显示 <code>frames 600 late 0 raw WLS used 0</code>，输出文件含一行表头和 600 行轨迹。示例提供了定位速度，无需原始伪距率解算。合成数据用于检验接口和运行流程，不能用于评价定位精度。</p>
+<p><strong>运行自检</strong><br />
+以下测试比较目录回放和逐行输入的输出，并检查步长标定、异常窗口与历史失效。</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -B -m unittest test_demo test_stride
+</code></pre>
+<h2 id="part-d691fcc3">桌面端 · 接入自己的数据</h2>
+<h3 id="part-65d8063a">方式一　回放记录目录</h3>
+<p>将同一次连续采集的文件放入一个目录，严格使用下列文件名。可以按 <a href="02【滤波算法部分】WatchESKF1.1/examples/walk/watch_imu.csv">示例 IMU</a> 和 <a href="02【滤波算法部分】WatchESKF1.1/examples/walk/watch_fix.csv">示例定位</a> 的表头整理数据。CSV 使用 UTF-8 编码，按时间升序排列。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+<th>需要提供的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>watch_imu.csv</code></td>
+<td>必需</td>
+<td><code>sensor,elapsedRealtimeNanos,x,y,z</code>。<code>ACC</code> 为含重力的加速度（m/s²），<code>GYR</code> 为角速度（rad/s）。三轴均为表体坐标。</td>
+</tr>
+<tr>
+<td><code>watch_fix.csv</code></td>
+<td>必需</td>
+<td><code>provider,elapsed_ns,unix_ms,lat_deg,lon_deg</code>。<code>provider</code> 使用 <code>GPS</code>，经纬度为度。建议同时提供 <code>alt_m,accuracy_m,speed_mps,bearing_deg,bearing_accuracy_deg</code>。</td>
+</tr>
+<tr>
+<td><code>watch_raw.ndjson</code></td>
+<td>可选</td>
+<td>逐行原始 GNSS 观测。缺少速度或有效方向时可配合星历补算。</td>
+</tr>
+<tr>
+<td><code>broadcast.nav</code> 或 <code>watch.nav</code></td>
+<td>可选</td>
+<td>与观测时段匹配的 RINEX 3 广播星历。优先读取前者，也可用 <code>--nav</code> 指定文件。</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe realtime.py &quot;D:\capture\walk01&quot; --out output/walk01.csv
+</code></pre>
+<p>将示例路径换成自己的数据目录。<code>--out</code> 会覆盖同名输出文件。不同记录分别运行，标定历史不会跨进程继承。</p>
+<ul>
+<li><strong>时钟</strong>　<code>elapsedRealtimeNanos</code> 和 <code>elapsed_ns</code> 使用同一台手表的开机单调时钟，单位均为纳秒。<code>unix_ms</code> 使用 Unix 时间戳，单位为毫秒。不要把两类时间戳互换。</li>
+<li><strong>传感器</strong>　每类只接入一个数据源。未校准传感器名称含 <code>uncal</code> 时，程序会扣除 <code>biasX,biasY,biasZ</code>。静止时加速度模长应接近 9.81 m/s²。</li>
+<li><strong>卫星速度</strong>　手表定位速度与多普勒速度共用一个观测通道。缺测可留空或填 <code>-1</code>，零值表示真实零速。只有原始观测而没有 GPS 位置时不能初始化。原始观测格式见 <a href="02【滤波算法部分】WatchESKF1.1/model/live_inputs.py">live_inputs.py</a> 的 <code>raw</code> 函数。</li>
+</ul>
+<h3 id="part-70f3513d">方式二　实时逐行输入</h3>
+<p>以 <code>-</code> 作为数据源。每行输入一个 JSON 对象，程序逐帧向标准输出写入 JSON，诊断信息写入标准错误。以下命令用合成事件流模拟实时接入。</p>
+<pre><code class="language-powershell">Get-Content examples/stream.ndjson | .\.venv\Scripts\python.exe realtime.py - --reorder-ms 120 --out output/stream.csv
+</code></pre>
+<p>移除 <code>--out output/stream.csv</code> 即可直接读取逐行输出。上游保证有序时可用 <code>--reorder-ms 0</code>。下面三行仅展示格式，实际需持续发送事件。</p>
+<pre><code class="language-jsonl">{&quot;sensor&quot;:&quot;ACC&quot;,&quot;elapsedRealtimeNanos&quot;:0,&quot;x&quot;:0,&quot;y&quot;:0,&quot;z&quot;:9.81}
+{&quot;sensor&quot;:&quot;GYR&quot;,&quot;elapsedRealtimeNanos&quot;:0,&quot;x&quot;:0,&quot;y&quot;:0,&quot;z&quot;:0}
+{&quot;provider&quot;:&quot;GPS&quot;,&quot;elapsed_ns&quot;:0,&quot;unix_ms&quot;:1700000000000,&quot;lat_deg&quot;:0,&quot;lon_deg&quot;:0,&quot;accuracy_m&quot;:4,&quot;speed_mps&quot;:0}
+</code></pre>
+<p><a href="01_接口文档.html#desktop">查看输出字段及状态码</a></p>
+<h2 id="part-45a6d115">常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No output</code></td>
+<td>检查文件名、GPS 提供者及单调时钟。两路 IMU 齐备且最近定位在 0.5 秒内才能初始化。需要后续事件推动输出。</td>
+</tr>
+<tr>
+<td><code>IMU gap</code> 或 <code>Sensor time gap</code></td>
+<td>任一 IMU 通道超过 0.35 秒未更新或事件时间出现大间断时，按连续片段拆分并重新启动。</td>
+</tr>
+<tr>
+<td><code>late</code> 持续增长</td>
+<td>超出重排缓冲的迟到事件被丢弃。检查输入顺序，必要时增加标准输入的缓冲，允许范围为 0 至 1000 ms。</td>
+</tr>
+<tr>
+<td><code>step_length_m</code> 长期为空</td>
+<td>检查连续直行时间、定位精度和摆臂规律。短距离、频繁转弯或异常摆臂可能无法完成标定。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-56901d6d">组件与许可</h2>
+<p><a href="01【手表程序源码】WatchESKF1.1/LICENSE">手表许可</a> · <a href="01【手表程序源码】WatchESKF1.1/watchlogger/src/main/jni/LICENSE">原生组件许可</a> · <a href="02【滤波算法部分】WatchESKF1.1/baseline/LICENSE">桌面滤波引擎许可</a></p>
+<p>请保留各组件的来源、版权声明和许可证。示例为合成数据。分享真实日志前请移除轨迹、精确时间、设备标识和个人参数。</p></article></main></html>
